@@ -136,7 +136,7 @@ jobs:
         id: changelog_latest
         if: hashFiles(inputs.changelog_path) != ''
         continue-on-error: true
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: query
           version: latest
@@ -159,7 +159,7 @@ jobs:
       # tags" step.
       - name: Bump changelog version
         if: hashFiles(inputs.changelog_path) != ''
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: bump
           version: ${{ inputs.bump_type }}
@@ -172,7 +172,7 @@ jobs:
       - name: Get changelog release notes
         id: changelog_notes
         if: hashFiles(inputs.changelog_path) != ''
-        uses: release-flow/keep-a-changelog-action@74931dec7ecdbfc8e38ac9ae7e8dd84c08db2f32 # v3.0.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: query
           version: ${{ steps.version.outputs.version }}
